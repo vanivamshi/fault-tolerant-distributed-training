@@ -1,0 +1,142 @@
+[sbatch 12:17:32 job=21 requeue=0] launch 0: nodes=node1 node2 rendezvous=node1:22100 nproc_per_node=2
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 268, in <module>
+[rank0]:     raise SystemExit(main())
+[rank0]:                      ^^^^^^
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 226, in main
+[rank0]:     flat_all_reduce_grads(ctx, params)
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank0]:     ctx.all_reduce_(flat)
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank0]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank0]:     work.wait()
+[rank0]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:3497
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank2]:   File "<frozen runpy>", line 88, in _run_code
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 268, in <module>
+[rank2]:     raise SystemExit(main())
+[rank2]:                      ^^^^^^
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 226, in main
+[rank2]:     flat_all_reduce_grads(ctx, params)
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank2]:     ctx.all_reduce_(flat)
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank2]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank2]:     return func(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank2]:     work.wait()
+[rank2]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:3497
+W1216 12:18:12.965000 428679 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 428690 closing signal SIGTERM
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 268, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ^^^^^^
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 226, in main
+[rank1]:     flat_all_reduce_grads(ctx, params)
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank1]:     ctx.all_reduce_(flat)
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank1]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank1]:     work.wait()
+[rank1]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:42141
+E1216 12:18:13.081000 428679 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: -9) local_rank: 1 (pid: 428692) of binary: /usr/local/bin/python3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 905, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 277, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+=======================================================
+ftdt.train FAILED
+-------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+-------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-16_12:18:12
+  host      : 494c97fb0bd9
+  rank      : 3 (local_rank: 1)
+  exitcode  : -9 (pid: 428692)
+  error_file: <N/A>
+  traceback : Signal 9 (SIGKILL) received by PID 428692
+=======================================================
+srun: error: node2: task 0: Exited with exit code 1
+W1216 12:18:13.864000 428678 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 428693 closing signal SIGTERM
+E1216 12:18:14.030000 428678 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 428691) of binary: /usr/local/bin/python3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 905, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 277, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+ftdt.train FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-16_12:18:13
+  host      : 494c97fb0bd9
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 428691)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+[sbatch 12:18:14 job=21 requeue=0] launch 0: step on node 1 exited rc=1
+[sbatch 12:18:14 job=21 requeue=0] stopping remaining steps
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-16T12:18:14.351] error: *** STEP 21.1 ON node1 CANCELLED AT 2026-12-16T12:18:14 DUE to SIGNAL Killed ***
+srun: error: node1: task 0: Killed
+[sbatch 12:18:14 job=21 requeue=0] launch 1: nodes=node1 node2 rendezvous=node1:22101 nproc_per_node=2
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[sbatch 12:19:16 job=21 requeue=0] training complete

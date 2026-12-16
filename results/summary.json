@@ -1,0 +1,562 @@
+[
+ {
+  "name": "reference",
+  "faults": "-",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "83a4b916268020c22e8fd86801732b2e49916a0377851beafb8b07bf98b5dc7c",
+  "steps_logged": 600,
+  "step_executions": 600,
+  "recomputed_steps": 0,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 1,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.03285229576673979,
+  "checkpoint_bytes": 5149619,
+  "train_wall_seconds": 74.8311939239502,
+  "recoveries": []
+ },
+ {
+  "name": "reference_repeat",
+  "faults": "-",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "83a4b916268020c22e8fd86801732b2e49916a0377851beafb8b07bf98b5dc7c",
+  "steps_logged": 600,
+  "step_executions": 600,
+  "recomputed_steps": 0,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 1,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.040864155491969235,
+  "checkpoint_bytes": 5149619,
+  "train_wall_seconds": 72.49357724189758,
+  "recoveries": [],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 600,
+   "first_differing_step": null,
+   "max_abs_loss_diff": 0.0,
+   "final_loss_diff": 0.0,
+   "final_weights_identical": true,
+   "final_optimizer_identical": true
+  }
+ },
+ {
+  "name": "worker_crash",
+  "faults": "kill_rank@230:3",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "83a4b916268020c22e8fd86801732b2e49916a0377851beafb8b07bf98b5dc7c",
+  "steps_logged": 600,
+  "step_executions": 630,
+  "recomputed_steps": 30,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.03756915598448055,
+  "checkpoint_bytes": 5149747,
+  "train_wall_seconds": 88.0125629901886,
+  "recoveries": [
+   {
+    "kind": "kill_rank",
+    "at_step": 230,
+    "resumed_from": 200,
+    "seconds_to_progress": 12.590923070907593
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 600,
+   "first_differing_step": null,
+   "max_abs_loss_diff": 0.0,
+   "final_loss_diff": 0.0,
+   "final_weights_identical": true,
+   "final_optimizer_identical": true
+  }
+ },
+ {
+  "name": "node_failure",
+  "faults": "node_fail@410:1",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "83a4b916268020c22e8fd86801732b2e49916a0377851beafb8b07bf98b5dc7c",
+  "steps_logged": 600,
+  "step_executions": 610,
+  "recomputed_steps": 10,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.03641793632414192,
+  "checkpoint_bytes": 5149747,
+  "train_wall_seconds": 85.29258179664612,
+  "recoveries": [
+   {
+    "kind": "node_fail",
+    "at_step": 410,
+    "resumed_from": 400,
+    "seconds_to_progress": 12.617051124572754
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 600,
+   "first_differing_step": null,
+   "max_abs_loss_diff": 0.0,
+   "final_loss_diff": 0.0,
+   "final_weights_identical": true,
+   "final_optimizer_identical": true
+  }
+ },
+ {
+  "name": "preemption",
+  "faults": "preempt@120",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "83a4b916268020c22e8fd86801732b2e49916a0377851beafb8b07bf98b5dc7c",
+  "steps_logged": 600,
+  "step_executions": 600,
+  "recomputed_steps": 0,
+  "jobs_started": 2,
+  "requeues": 1,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.0466516719898209,
+  "checkpoint_bytes": 5149747,
+  "train_wall_seconds": 256.11142468452454,
+  "recoveries": [
+   {
+    "kind": "preemption",
+    "at_step": 126,
+    "resumed_from": 126,
+    "seconds_to_progress": 183.59558820724487
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 600,
+   "first_differing_step": null,
+   "max_abs_loss_diff": 0.0,
+   "final_loss_diff": 0.0,
+   "final_weights_identical": true,
+   "final_optimizer_identical": true
+  }
+ },
+ {
+  "name": "corrupt_checkpoint",
+  "faults": "corrupt_kill@330",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "83a4b916268020c22e8fd86801732b2e49916a0377851beafb8b07bf98b5dc7c",
+  "steps_logged": 600,
+  "step_executions": 680,
+  "recomputed_steps": 80,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [
+   {
+    "path": "step_00000300",
+    "reason": "checksum mismatch in shared.pt"
+   }
+  ],
+  "checkpoint_seconds_mean": 0.03310686210170388,
+  "checkpoint_bytes": 5149747,
+  "train_wall_seconds": 96.9123842716217,
+  "recoveries": [
+   {
+    "kind": "corrupt_kill",
+    "at_step": 330,
+    "resumed_from": 250,
+    "seconds_to_progress": 13.924095153808594
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 600,
+   "first_differing_step": null,
+   "max_abs_loss_diff": 0.0,
+   "final_loss_diff": 0.0,
+   "final_weights_identical": true,
+   "final_optimizer_identical": true
+  }
+ },
+ {
+  "name": "multi_fault",
+  "faults": "kill_rank@90:1,preempt@200,node_fail@330:1,kill_rank@480:2,corrupt_kill@540",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "83a4b916268020c22e8fd86801732b2e49916a0377851beafb8b07bf98b5dc7c",
+  "steps_logged": 600,
+  "step_executions": 790,
+  "recomputed_steps": 190,
+  "jobs_started": 2,
+  "requeues": 1,
+  "process_starts": 6,
+  "rejected_checkpoints": [
+   {
+    "path": "step_00000500",
+    "reason": "checksum mismatch in shared.pt"
+   }
+  ],
+  "checkpoint_seconds_mean": 0.03980221578551989,
+  "checkpoint_bytes": 5149747,
+  "train_wall_seconds": 330.41059851646423,
+  "recoveries": [
+   {
+    "kind": "kill_rank",
+    "at_step": 90,
+    "resumed_from": 50,
+    "seconds_to_progress": 13.905502557754517
+   },
+   {
+    "kind": "preemption",
+    "at_step": 206,
+    "resumed_from": 206,
+    "seconds_to_progress": 178.171400308609
+   },
+   {
+    "kind": "node_fail",
+    "at_step": 330,
+    "resumed_from": 300,
+    "seconds_to_progress": 11.362263441085815
+   },
+   {
+    "kind": "kill_rank",
+    "at_step": 480,
+    "resumed_from": 450,
+    "seconds_to_progress": 12.42174482345581
+   },
+   {
+    "kind": "corrupt_kill",
+    "at_step": 540,
+    "resumed_from": 450,
+    "seconds_to_progress": 11.523138284683228
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 600,
+   "first_differing_step": null,
+   "max_abs_loss_diff": 0.0,
+   "final_loss_diff": 0.0,
+   "final_weights_identical": true,
+   "final_optimizer_identical": true
+  }
+ },
+ {
+  "name": "walltime_chain",
+  "faults": "-",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "83a4b916268020c22e8fd86801732b2e49916a0377851beafb8b07bf98b5dc7c",
+  "steps_logged": 600,
+  "step_executions": 600,
+  "recomputed_steps": 0,
+  "jobs_started": 3,
+  "requeues": 2,
+  "process_starts": 3,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.051663806420817436,
+  "checkpoint_bytes": 5149747,
+  "train_wall_seconds": 508.0343587398529,
+  "recoveries": [
+   {
+    "kind": "preemption",
+    "at_step": 290,
+    "resumed_from": 290,
+    "seconds_to_progress": 161.67986416816711
+   },
+   {
+    "kind": "preemption",
+    "at_step": 544,
+    "resumed_from": 544,
+    "seconds_to_progress": 162.10024785995483
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 600,
+   "first_differing_step": null,
+   "max_abs_loss_diff": 0.0,
+   "final_loss_diff": 0.0,
+   "final_weights_identical": true,
+   "final_optimizer_identical": true
+  }
+ },
+ {
+  "name": "shrink_to_1_node",
+  "faults": "preempt@300",
+  "final_loss": 1.9774019718170166,
+  "model_sha256": "eb21a875c024e5f6f0a0a7c11702a23e479bbc732c33a4b3326ff0970d5493ea",
+  "steps_logged": 600,
+  "step_executions": 600,
+  "recomputed_steps": 0,
+  "jobs_started": 2,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.03772593284240709,
+  "checkpoint_bytes": 5120801,
+  "train_wall_seconds": 98.52261543273926,
+  "recoveries": [
+   {
+    "kind": "preemption",
+    "at_step": 303,
+    "resumed_from": 303,
+    "seconds_to_progress": 13.002845525741577
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 303,
+   "first_differing_step": 304,
+   "max_abs_loss_diff": 0.07301795482635498,
+   "final_loss_diff": 0.05146384239196777,
+   "final_weights_identical": false,
+   "final_optimizer_identical": false
+  }
+ },
+ {
+  "name": "ablate_rng",
+  "faults": "kill_rank@230:3",
+  "final_loss": 1.977651834487915,
+  "model_sha256": "4dde40821752f7c1e36bf58de5ab5b0c847ef656dd30deaa02e2b0b07b39608c",
+  "steps_logged": 600,
+  "step_executions": 630,
+  "recomputed_steps": 30,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.04615814669523388,
+  "checkpoint_bytes": 5149619,
+  "train_wall_seconds": 102.2077124118805,
+  "recoveries": [
+   {
+    "kind": "kill_rank",
+    "at_step": 230,
+    "resumed_from": 200,
+    "seconds_to_progress": 12.922969341278076
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 200,
+   "first_differing_step": 201,
+   "max_abs_loss_diff": 0.06719088554382324,
+   "final_loss_diff": 0.05171370506286621,
+   "final_weights_identical": false,
+   "final_optimizer_identical": false
+  }
+ },
+ {
+  "name": "ablate_data",
+  "faults": "kill_rank@230:3",
+  "final_loss": 1.9109103679656982,
+  "model_sha256": "14ccc0ca05d8d83c2e3fd3e21b668df46b5b1e5bc0fd9a540ac3a893d0fdf4f8",
+  "steps_logged": 600,
+  "step_executions": 630,
+  "recomputed_steps": 30,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.042328563412108146,
+  "checkpoint_bytes": 5149747,
+  "train_wall_seconds": 90.43599271774292,
+  "recoveries": [
+   {
+    "kind": "kill_rank",
+    "at_step": 230,
+    "resumed_from": 200,
+    "seconds_to_progress": 12.555922746658325
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 200,
+   "first_differing_step": 201,
+   "max_abs_loss_diff": 0.08546650409698486,
+   "final_loss_diff": -0.015027761459350586,
+   "final_weights_identical": false,
+   "final_optimizer_identical": false
+  }
+ },
+ {
+  "name": "ablate_optim",
+  "faults": "kill_rank@230:3",
+  "final_loss": 1.9242732524871826,
+  "model_sha256": "b5894be77f6c95c0ae7da3894006ee5922e90b915c36b7b4e0c613e2fc0e3baf",
+  "steps_logged": 600,
+  "step_executions": 630,
+  "recomputed_steps": 30,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.04837569890272183,
+  "checkpoint_bytes": 5149619,
+  "train_wall_seconds": 88.41580963134766,
+  "recoveries": [
+   {
+    "kind": "kill_rank",
+    "at_step": 230,
+    "resumed_from": 200,
+    "seconds_to_progress": 11.993866205215454
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 201,
+   "first_differing_step": 202,
+   "max_abs_loss_diff": 0.027083635330200195,
+   "final_loss_diff": -0.001664876937866211,
+   "final_weights_identical": false,
+   "final_optimizer_identical": false
+  }
+ },
+ {
+  "name": "ablate_sched",
+  "faults": "kill_rank@230:3",
+  "final_loss": 1.926401138305664,
+  "model_sha256": "b954f61d910150b9118aff0d3be600ea5cf7e30cd98296fcfdaaa6e19ad07ecf",
+  "steps_logged": 600,
+  "step_executions": 630,
+  "recomputed_steps": 30,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.03321097775672873,
+  "checkpoint_bytes": 5149747,
+  "train_wall_seconds": 90.4141571521759,
+  "recoveries": [
+   {
+    "kind": "kill_rank",
+    "at_step": 230,
+    "resumed_from": 200,
+    "seconds_to_progress": 11.529658794403076
+   }
+  ],
+  "vs_reference": {
+   "reference": "reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 201,
+   "first_differing_step": 202,
+   "max_abs_loss_diff": 0.014497756958007812,
+   "final_loss_diff": 0.0004630088806152344,
+   "final_weights_identical": false,
+   "final_optimizer_identical": false
+  }
+ },
+ {
+  "name": "ddp_reference",
+  "faults": "-",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "b57de4b022035e92a9e923ec56e25f92281eebae88a582744d07f87493d0613e",
+  "steps_logged": 600,
+  "step_executions": 600,
+  "recomputed_steps": 0,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 1,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.052906476911933474,
+  "checkpoint_bytes": 5149619,
+  "train_wall_seconds": 74.01186513900757,
+  "recoveries": []
+ },
+ {
+  "name": "ddp_worker_crash",
+  "faults": "kill_rank@230:3",
+  "final_loss": 1.9259381294250488,
+  "model_sha256": "eb6343a487a026477280aaf0b164166cac2a56ea569c1c6d293b107fadd77d4a",
+  "steps_logged": 600,
+  "step_executions": 630,
+  "recomputed_steps": 30,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.044345872825942934,
+  "checkpoint_bytes": 5149747,
+  "train_wall_seconds": 89.85915732383728,
+  "recoveries": [
+   {
+    "kind": "kill_rank",
+    "at_step": 230,
+    "resumed_from": 200,
+    "seconds_to_progress": 14.30579924583435
+   }
+  ],
+  "vs_reference": {
+   "reference": "ddp_reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 475,
+   "first_differing_step": 204,
+   "max_abs_loss_diff": 3.5762786865234375e-07,
+   "final_loss_diff": 0.0,
+   "final_weights_identical": false,
+   "final_optimizer_identical": false
+  }
+ },
+ {
+  "name": "gpu_reference",
+  "faults": "-",
+  "final_loss": 1.966029167175293,
+  "model_sha256": "ffb1d75e12eb680a6711a0fd7346a982bc0938f4388540d81f6b77d19a2d0b73",
+  "steps_logged": 600,
+  "step_executions": 600,
+  "recomputed_steps": 0,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 1,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.06409178591760185,
+  "checkpoint_bytes": 5108084,
+  "train_wall_seconds": 29.746755599975586,
+  "recoveries": []
+ },
+ {
+  "name": "gpu_worker_crash",
+  "faults": "kill_rank@230:0",
+  "final_loss": 1.966029167175293,
+  "model_sha256": "ffb1d75e12eb680a6711a0fd7346a982bc0938f4388540d81f6b77d19a2d0b73",
+  "steps_logged": 600,
+  "step_executions": 630,
+  "recomputed_steps": 30,
+  "jobs_started": 1,
+  "requeues": 0,
+  "process_starts": 2,
+  "rejected_checkpoints": [],
+  "checkpoint_seconds_mean": 0.059267398910985016,
+  "checkpoint_bytes": 5108148,
+  "train_wall_seconds": 38.75464487075806,
+  "recoveries": [
+   {
+    "kind": "kill_rank",
+    "at_step": 230,
+    "resumed_from": 200,
+    "seconds_to_progress": 8.268916130065918
+   }
+  ],
+  "vs_reference": {
+   "reference": "gpu_reference",
+   "steps_compared": 600,
+   "steps_bitwise_equal": 600,
+   "first_differing_step": null,
+   "max_abs_loss_diff": 0.0,
+   "final_loss_diff": 0.0,
+   "final_weights_identical": true,
+   "final_optimizer_identical": true
+  }
+ }
+]

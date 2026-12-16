@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+results/runs/*/checkpoints/
+results/superseded/*/checkpoints/
+results/runs/*/PREEMPT
+/runs/

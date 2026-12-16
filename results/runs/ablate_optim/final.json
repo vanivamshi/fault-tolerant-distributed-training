@@ -1,0 +1,6 @@
+{
+ "step": 600,
+ "loss": 1.9242732524871826,
+ "model_sha256": "b5894be77f6c95c0ae7da3894006ee5922e90b915c36b7b4e0c613e2fc0e3baf",
+ "optim_sha256": "b50e00b767bdefcb992c671a4be001f441be91930ec2e2fd2d6def080d38fb89"
+}

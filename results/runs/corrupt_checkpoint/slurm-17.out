@@ -1,0 +1,211 @@
+[sbatch 12:03:09 job=17 requeue=0] launch 0: nodes=node1 node2 rendezvous=node1:21700 nproc_per_node=2
+[Gloo] Rank 1[Gloo] Rank  is connected to 3 peer ranks. 0Expected number of connected peer ranks is :  is connected to 33
+ peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2[Gloo] Rank  is connected to 33 is connected to 3 peer ranks.  peer ranks. Expected number of connected peer ranks is : 3Expected number of connected peer ranks is : 
+3
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 268, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ^^^^^^
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 226, in main
+[rank1]:     flat_all_reduce_grads(ctx, params)
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank1]:     ctx.all_reduce_(flat)
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank1]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank1]:     work.wait()
+[rank1]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:10653
+W1216 12:04:01.853000 426439 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 426462 closing signal SIGTERM
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank3]:   File "<frozen runpy>", line 88, in _run_code
+[rank3]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 268, in <module>
+[rank3]:     raise SystemExit(main())
+[rank3]:                      ^^^^^^
+[rank3]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 226, in main
+[rank3]:     flat_all_reduce_grads(ctx, params)
+[rank3]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank3]:     ctx.all_reduce_(flat)
+[rank3]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank3]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank3]:     return func(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank3]:     work.wait()
+[rank3]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:10653
+E1216 12:04:01.968000 426439 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: -9) local_rank: 0 (pid: 426460) of binary: /usr/local/bin/python3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 905, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 277, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+=======================================================
+ftdt.train FAILED
+-------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+-------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-16_12:04:01
+  host      : 494c97fb0bd9
+  rank      : 0 (local_rank: 0)
+  exitcode  : -9 (pid: 426460)
+  error_file: <N/A>
+  traceback : Signal 9 (SIGKILL) received by PID 426460
+=======================================================
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank2]:   File "<frozen runpy>", line 88, in _run_code
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 268, in <module>
+[rank2]:     raise SystemExit(main())
+[rank2]:                      ^^^^^^
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 226, in main
+[rank2]:     flat_all_reduce_grads(ctx, params)
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank2]:     ctx.all_reduce_(flat)
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank2]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank2]:     return func(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank2]:     work.wait()
+[rank2]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:48800
+[W1216 12:04:02.479170732 TCPStore.cpp:115] [c10d] recvVector failed on SocketImpl(fd=3, addr=[localhost]:56044, remote=[node1]:21700): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x7221f56d9eb0 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x5d694f1 (0x7221d94cb4f1 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: <unknown function> + 0x5d69a8d (0x7221d94cba8d in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: <unknown function> + 0x5d6a15b (0x7221d94cc15b in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: <unknown function> + 0x5d6b097 (0x7221d94cd097 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::TCPStore::compareSet(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x261 (0x7221d94c7bf1 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #6: <unknown function> + 0xc1d4dd (0x7221e88374dd in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #7: <unknown function> + 0x3767d2 (0x7221e7f907d2 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #8: python3() [0x5822af]
+<omitting python frames>
+frame #10: python3() [0x54d077]
+frame #12: python3() [0x54cf02]
+frame #13: python3() [0x6f8a7c]
+frame #14: python3() [0x6b983c]
+frame #15: <unknown function> + 0x9c874 (0x7221f635e874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #16: __clone + 0x44 (0x7221f63eb904 in /lib/x86_64-linux-gnu/libc.so.6)
+
+W1216 12:04:02.430000 426448 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1341] The node '494c97fb0bd9_426448_0' has failed to send a keep-alive heartbeat to the rendezvous 'ftdt-17-0-0' due to an error of type RendezvousConnectionError.
+[W1216 12:04:02.565232841 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=3, addr=[localhost]:56044, remote=[node1]:21700): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x7221f56d9eb0 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x5d694f1 (0x7221d94cb4f1 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: <unknown function> + 0x5d69d82 (0x7221d94cbd82 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: <unknown function> + 0x5d6b88e (0x7221d94cd88e in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::compareSet(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x24b (0x7221d94c7bdb in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: <unknown function> + 0xc1d4dd (0x7221e88374dd in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #6: <unknown function> + 0x3767d2 (0x7221e7f907d2 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #7: python3() [0x5822af]
+<omitting python frames>
+frame #9: python3() [0x54d077]
+frame #12: python3() [0x5a35c8]
+frame #16: python3() [0x5d330c]
+frame #17: python3() [0x58212d]
+frame #20: python3() [0x6bd3a2]
+frame #23: <unknown function> + 0x2a1ca (0x7221f62ec1ca in /lib/x86_64-linux-gnu/libc.so.6)
+frame #24: __libc_start_main + 0x8b (0x7221f62ec28b in /lib/x86_64-linux-gnu/libc.so.6)
+
+W1216 12:04:02.478000 426448 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 426461 closing signal SIGTERM
+W1216 12:04:02.479000 426448 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 426463 closing signal SIGTERM
+[W1216 12:04:02.845039196 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=3, addr=[localhost]:56044, remote=[node1]:21700): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x7221f56d9eb0 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x5d694f1 (0x7221d94cb4f1 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: <unknown function> + 0x5d69d82 (0x7221d94cbd82 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: <unknown function> + 0x5d6b88e (0x7221d94cd88e in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::compareSet(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x24b (0x7221d94c7bdb in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: <unknown function> + 0xc1d4dd (0x7221e88374dd in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #6: <unknown function> + 0x3767d2 (0x7221e7f907d2 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #7: python3() [0x5822af]
+<omitting python frames>
+frame #9: python3() [0x54d077]
+frame #12: python3() [0x5a35c8]
+frame #16: python3() [0x5d330c]
+frame #17: python3() [0x58212d]
+frame #20: python3() [0x6bd3a2]
+frame #23: <unknown function> + 0x2a1ca (0x7221f62ec1ca in /lib/x86_64-linux-gnu/libc.so.6)
+frame #24: __libc_start_main + 0x8b (0x7221f62ec28b in /lib/x86_64-linux-gnu/libc.so.6)
+
+srun: error: node1: task 0: Exited with exit code 1
+W1216 12:04:02.788000 426448 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1292] The node '494c97fb0bd9_426448_0' has failed to shutdown the rendezvous 'ftdt-17-0-0' due to an error of type RendezvousConnectionError.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py", line 117, in _call_store
+    return getattr(self._store, store_op)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.distributed.DistNetworkError: Broken pipe
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 905, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 715, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 915, in _invoke_run
+    num_nodes_waiting = rdzv_handler.num_nodes_waiting()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/rendezvous/dynamic_rendezvous.py", line 1263, in num_nodes_waiting
+    self._state_holder.sync()
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/rendezvous/dynamic_rendezvous.py", line 423, in sync
+    set_response = self._backend.set_state(state_bits, self._token)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py", line 100, in set_state
+    base64_state: bytes = self._call_store(
+                          ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py", line 119, in _call_store
+    raise RendezvousConnectionError(
+torch.distributed.elastic.rendezvous.api.RendezvousConnectionError: The connection to the C10d store has failed. See inner exception for details.
+srun: error: node2: task 0: Exited with exit code 1
+[sbatch 12:04:03 job=17 requeue=0] launch 0: step on node 0 exited rc=1
+[sbatch 12:04:03 job=17 requeue=0] launch 0: step on node 1 exited rc=1
+[sbatch 12:04:03 job=17 requeue=0] launch 1: nodes=node1 node2 rendezvous=node1:21701 nproc_per_node=2
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2[Gloo] Rank 3 is connected to  is connected to 3 peer ranks. Expected number of connected peer ranks is : 33
+ peer ranks. Expected number of connected peer ranks is : 3
+[sbatch 12:05:00 job=17 requeue=0] training complete

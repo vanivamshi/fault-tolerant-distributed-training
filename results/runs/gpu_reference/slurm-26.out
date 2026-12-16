@@ -1,0 +1,2 @@
+[sbatch 12:26:16 job=26 requeue=0] launch 0: nodes=node1 rendezvous=node1:22600 nproc_per_node=1
+[sbatch 12:26:56 job=26 requeue=0] training complete

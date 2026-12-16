@@ -1,0 +1,39 @@
+[sbatch 12:26:59 job=27 requeue=0] launch 0: nodes=node1 rendezvous=node1:22700 nproc_per_node=1
+E1216 12:27:18.233000 430467 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: -9) local_rank: 0 (pid: 430480) of binary: /usr/local/bin/python3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 905, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 277, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+=======================================================
+ftdt.train FAILED
+-------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+-------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-16_12:27:18
+  host      : 494c97fb0bd9
+  rank      : 0 (local_rank: 0)
+  exitcode  : -9 (pid: 430480)
+  error_file: <N/A>
+  traceback : Signal 9 (SIGKILL) received by PID 430480
+=======================================================
+srun: error: node1: task 0: Exited with exit code 1
+[sbatch 12:27:19 job=27 requeue=0] launch 0: step on node 0 exited rc=1
+[sbatch 12:27:19 job=27 requeue=0] launch 1: nodes=node1 rendezvous=node1:22701 nproc_per_node=1
+[sbatch 12:27:47 job=27 requeue=0] training complete

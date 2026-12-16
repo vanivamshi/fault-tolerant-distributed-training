@@ -1,0 +1,13 @@
+[sbatch 12:05:06 job=18 requeue=0] launch 0: nodes=node1 node2 rendezvous=node1:21800 nproc_per_node=2
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[sbatch 12:05:33 job=18 requeue=0] SIGUSR1: preemption notice -> /workspace/fault-tolerant-distributed-training/results/runs/preemption/PREEMPT
+[sbatch 12:05:36 job=18 requeue=0] not finished (preempted): requeueing
+[sbatch 12:08:25 job=18 requeue=1] launch 0: nodes=node1 node2 rendezvous=node1:21810 nproc_per_node=2
+[Gloo] Rank [Gloo] Rank 01 is connected to  is connected to 3 peer ranks. 3Expected number of connected peer ranks is : 3 peer ranks. 
+Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[sbatch 12:09:36 job=18 requeue=1] training complete

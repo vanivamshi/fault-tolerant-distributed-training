@@ -1,0 +1,438 @@
+[sbatch 11:52:04 job=14 requeue=0] nodes=node1 node2 rendezvous=node1:20140 nproc_per_node=2
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+[rank2]: Traceback (most recent call last):
+[rank0]:     raise SystemExit(main())
+[rank2]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:                      ^^^^^^
+[rank2]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 225, in main
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+[rank0]:     flat_all_reduce_grads(ctx, params)
+[rank2]:     raise SystemExit(main())
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank2]:                      ^^^^^^
+[rank0]:     ctx.all_reduce_(flat)
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 225, in main
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank2]:     flat_all_reduce_grads(ctx, params)
+[rank0]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank2]:     ctx.all_reduce_(flat)
+[rank0]:     return func(*args, **kwargs)
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank2]:     return func(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank0]:     work.wait()
+[rank2]:     work.wait()
+[rank0]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:19871
+[rank2]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:19871
+W1216 11:52:44.078000 424921 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 424933 closing signal SIGTERM
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ^^^^^^
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 225, in main
+[rank1]:     flat_all_reduce_grads(ctx, params)
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank1]:     ctx.all_reduce_(flat)
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank1]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank1]:     work.wait()
+[rank1]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:54174
+E1216 11:52:44.194000 424921 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: -9) local_rank: 1 (pid: 424935) of binary: /usr/local/bin/python3
+W1216 11:52:44.474000 424912 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 424932 closing signal SIGTERM
+W1216 11:52:44.476000 424912 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 424934 closing signal SIGTERM
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=1, retryLimit=3, rank=1, size=4, local=[127.0.0.1]:21214, remote=[127.0.0.1]:32178$1, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:32178$1
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=2, retryLimit=3, rank=1, size=4, local=[127.0.0.1]:24286, remote=[127.0.0.1]:32178$1, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:32178$1
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=3, retryLimit=3, rank=1, size=4, local=[127.0.0.1]:25822, remote=[127.0.0.1]:32178$1, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:32178$1
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=0, retry=4, retryLimit=3, rank=1, size=4, local=[127.0.0.1]:29918, remote=[127.0.0.1]:32178$1, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:32178$1
+[E1216 11:52:48.575629882 ProcessGroupGloo.cpp:71] Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:32178$1
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 136, in main
+    ctx = Ctx(args.device)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 82, in __init__
+    dist.init_process_group("nccl" if device == "cuda" else "gloo",
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1764, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1991, in _new_process_group_helper
+    backend_class = ProcessGroupGloo(
+                    ^^^^^^^^^^^^^^^^^
+RuntimeError: Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:32178$1
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=1, retryLimit=3, rank=0, size=4, local=[127.0.0.1]:36506, remote=[127.0.0.1]:46981$0, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:46981$0
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=2, retryLimit=3, rank=0, size=4, local=[127.0.0.1]:39578, remote=[127.0.0.1]:46981$0, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:46981$0
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=3, retryLimit=3, rank=0, size=4, local=[127.0.0.1]:41626, remote=[127.0.0.1]:46981$0, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:46981$0
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=0, retry=4, retryLimit=3, rank=0, size=4, local=[127.0.0.1]:43162, remote=[127.0.0.1]:46981$0, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:46981$0
+[E1216 11:52:48.974886291 ProcessGroupGloo.cpp:71] Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:46981$0
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 136, in main
+    ctx = Ctx(args.device)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 82, in __init__
+    dist.init_process_group("nccl" if device == "cuda" else "gloo",
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1764, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1991, in _new_process_group_helper
+    backend_class = ProcessGroupGloo(
+                    ^^^^^^^^^^^^^^^^^
+RuntimeError: Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:46981$0
+W1216 11:52:49.055000 424912 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425016 closing signal SIGTERM
+E1216 11:52:49.089000 424912 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 425018) of binary: /usr/local/bin/python3
+W1216 11:52:49.657000 424921 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425017 closing signal SIGTERM
+W1216 11:52:49.660000 424921 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425019 closing signal SIGTERM
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank2]:   File "<frozen runpy>", line 88, in _run_code
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+[rank2]:     raise SystemExit(main())
+[rank2]:                      ^^^^^^
+[rank2]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 141, in main
+[rank2]:     dist.barrier()
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank2]:     return func(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 4818, in barrier
+[rank2]:     work.wait()
+[rank2]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/unbound_buffer.cc:78] Timed out waiting 120000ms for recv operation to complete
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank3]:   File "<frozen runpy>", line 88, in _run_code
+[rank3]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+[rank3]:     raise SystemExit(main())
+[rank3]:                      ^^^^^^
+[rank3]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 141, in main
+[rank3]:     dist.barrier()
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank3]:     return func(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 4818, in barrier
+[rank3]:     work.wait()
+[rank3]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/unbound_buffer.cc:129] Timed out waiting 120000ms for send operation to complete
+W1216 11:54:55.227000 424921 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425034 closing signal SIGTERM
+E1216 11:54:55.292000 424921 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 425036) of binary: /usr/local/bin/python3
+W1216 11:54:55.588000 424912 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425033 closing signal SIGTERM
+W1216 11:54:55.590000 424912 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425035 closing signal SIGTERM
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=1, retryLimit=3, rank=3, size=4, local=[127.0.0.1]:7858, remote=[127.0.0.1]:36240$3, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$3
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=2, retryLimit=3, rank=3, size=4, local=[127.0.0.1]:10930, remote=[127.0.0.1]:36240$3, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$3
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=3, retryLimit=3, rank=3, size=4, local=[127.0.0.1]:11954, remote=[127.0.0.1]:36240$3, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$3
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=0, retry=4, retryLimit=3, rank=3, size=4, local=[127.0.0.1]:13490, remote=[127.0.0.1]:36240$3, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$3
+[E1216 11:55:00.244447071 ProcessGroupGloo.cpp:71] Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 136, in main
+    ctx = Ctx(args.device)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 82, in __init__
+    dist.init_process_group("nccl" if device == "cuda" else "gloo",
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=1, retryLimit=3, rank=2, size=4, local=[127.0.0.1]:14514, remote=[127.0.0.1]:36240$2, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$2
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1764, in init_process_group
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=2, retryLimit=3, rank=2, size=4, local=[127.0.0.1]:16050, remote=[127.0.0.1]:36240$2, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$2
+    default_pg, _ = _new_process_group_helper(
+     [/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=3, retryLimit=3, rank=2, size=4, local=[127.0.0.1]:17074, remote=[127.0.0.1]:36240$2, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$2
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1991, in _new_process_group_helper
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=0, retry=4, retryLimit=3, rank=2, size=4, local=[127.0.0.1]:18610, remote=[127.0.0.1]:36240$2, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$2
+    backend_class = ProcessGroupGloo(
+ [E1216 11:55:00.256098523 ProcessGroupGloo.cpp:71] Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$2
+                   ^^^^^^^^^^^^^^^^^
+RuntimeError: Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 136, in main
+    ctx = Ctx(args.device)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 82, in __init__
+    dist.init_process_group("nccl" if device == "cuda" else "gloo",
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1764, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1991, in _new_process_group_helper
+    backend_class = ProcessGroupGloo(
+                    ^^^^^^^^^^^^^^^^^
+RuntimeError: Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:36240$2
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=1, retryLimit=3, rank=0, size=4, local=[127.0.0.1]:28329, remote=[127.0.0.1]:5542$0, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:5542$0
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=2, retryLimit=3, rank=0, size=4, local=[127.0.0.1]:30889, remote=[127.0.0.1]:5542$0, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:5542$0
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=3, retryLimit=3, rank=0, size=4, local=[127.0.0.1]:34985, remote=[127.0.0.1]:5542$0, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:5542$0
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=0, retry=4, retryLimit=3, rank=0, size=4, local=[127.0.0.1]:39081, remote=[127.0.0.1]:5542$0, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:5542$0
+[E1216 11:55:00.549473882 ProcessGroupGloo.cpp:71] Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:5542$0
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 136, in main
+    ctx = Ctx(args.device)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 82, in __init__
+    dist.init_process_group("nccl" if device == "cuda" else "gloo",
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1764, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1991, in _new_process_group_helper
+    backend_class = ProcessGroupGloo(
+                    ^^^^^^^^^^^^^^^^^
+RuntimeError: Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:5542$0
+W1216 11:55:00.751000 424921 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425246 closing signal SIGTERM
+E1216 11:55:00.867000 424921 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 425247) of binary: /usr/local/bin/python3
+W1216 11:55:01.257000 424912 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425249 closing signal SIGTERM
+E1216 11:55:01.291000 424912 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 425248) of binary: /usr/local/bin/python3
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=1, retryLimit=3, rank=2, size=4, local=[127.0.0.1]:56969, remote=[127.0.0.1]:13187$2, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:13187$2
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=2, retryLimit=3, rank=2, size=4, local=[127.0.0.1]:59017, remote=[127.0.0.1]:13187$2, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:13187$2
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=3, retryLimit=3, rank=2, size=4, local=[127.0.0.1]:63113, remote=[127.0.0.1]:13187$2, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:13187$2
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=0, retry=4, retryLimit=3, rank=2, size=4, local=[127.0.0.1]:63625, remote=[127.0.0.1]:13187$2, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:13187$2
+[E1216 11:55:05.371854027 ProcessGroupGloo.cpp:71] Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:13187$2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 136, in main
+    ctx = Ctx(args.device)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 82, in __init__
+    dist.init_process_group("nccl" if device == "cuda" else "gloo",
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1764, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1991, in _new_process_group_helper
+    backend_class = ProcessGroupGloo(
+                    ^^^^^^^^^^^^^^^^^
+RuntimeError: Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:13187$2
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=1, retryLimit=3, rank=3, size=4, local=[127.0.0.1]:33934, remote=[127.0.0.1]:30119$3, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:30119$3
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=2, retryLimit=3, rank=3, size=4, local=[127.0.0.1]:37518, remote=[127.0.0.1]:30119$3, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:30119$3
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=1, retry=3, retryLimit=3, rank=3, size=4, local=[127.0.0.1]:41102, remote=[127.0.0.1]:30119$3, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:30119$3
+[Gloo] Rank 0 is connected to 2 peer ranks. Expected number of connected peer ranks is : 3
+[/pytorch/third_party/gloo/gloo/transport/tcp/debug_logger.cc:9] ERROR failed to connect, willRetry=0, retry=4, retryLimit=3, rank=3, size=4, local=[127.0.0.1]:44686, remote=[127.0.0.1]:30119$3, error=SO_ERROR: Connection refused, remote=[127.0.0.1]:30119$3
+[Gloo] Rank 0 is NOT connected to: [2]
+[Gloo] Rank 1 is connected to 2 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is NOT connected to: [2]
+[E1216 11:55:05.464762571 ProcessGroupGloo.cpp:71] Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:30119$3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 136, in main
+    ctx = Ctx(args.device)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 82, in __init__
+    dist.init_process_group("nccl" if device == "cuda" else "gloo",
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1764, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 1991, in _new_process_group_helper
+    backend_class = ProcessGroupGloo(
+                    ^^^^^^^^^^^^^^^^^
+RuntimeError: Gloo connectFullMesh failed with [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:152] timed out connecting: SO_ERROR: Connection refused, remote=[127.0.0.1]:30119$3
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ^^^^^^
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 141, in main
+[rank1]:     dist.barrier()
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 4818, in barrier
+[rank1]:     work.wait()
+[rank1]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:30119
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 267, in <module>
+[rank0]:     raise SystemExit(main())
+[rank0]:                      ^^^^^^
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 141, in main
+[rank0]:     dist.barrier()
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 4818, in barrier
+[rank0]:     work.wait()
+[rank0]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:53987
+W1216 11:55:05.939000 424921 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425271 closing signal SIGTERM
+E1216 11:55:05.972000 424921 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 425269) of binary: /usr/local/bin/python3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 905, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 277, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+ftdt.train FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-16_11:55:05
+  host      : 494c97fb0bd9
+  rank      : 2 (local_rank: 0)
+  exitcode  : 1 (pid: 425269)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+W1216 11:55:06.242000 424912 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 425270 closing signal SIGTERM
+E1216 11:55:06.357000 424912 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 425272) of binary: /usr/local/bin/python3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 905, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 715, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 908, in _invoke_run
+    self._restart_workers(self._worker_group)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 706, in _restart_workers
+    self._initialize_workers(worker_group)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 683, in _initialize_workers
+    self._rendezvous(worker_group)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 498, in _rendezvous
+    rdzv_info = spec.rdzv_handler.next_rendezvous()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/rendezvous/dynamic_rendezvous.py", line 1170, in next_rendezvous
+    self._op_executor.run(join_op, deadline, self._get_deadline)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/rendezvous/dynamic_rendezvous.py", line 676, in run
+    raise RendezvousClosedError
+torch.distributed.elastic.rendezvous.api.RendezvousClosedError
+srun: error: node2: task 0: Exited with exit code 1
+[sbatch 11:55:07 job=14 requeue=0] step on node 1 exited rc=1
+[sbatch 11:55:07 job=14 requeue=0] stopping remaining steps
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-16T11:55:07.260] error: *** STEP 14.0 ON node1 CANCELLED AT 2026-12-16T11:55:07 DUE to SIGNAL Killed ***
+srun: error: node1: task 0: Exited with exit code 1
+[sbatch 11:55:07 job=14 requeue=0] not finished (failed): requeueing
+[sbatch 11:57:25 job=14 requeue=1] nodes=node1 node2 rendezvous=node1:20141 nproc_per_node=2
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[sbatch 11:58:27 job=14 requeue=1] training complete

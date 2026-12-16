@@ -1,0 +1,4 @@
+[sbatch 12:29:04 job=29 requeue=0] launch 0: nodes=node1 rendezvous=node1:22900 nproc_per_node=2
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[sbatch 12:30:03 job=29 requeue=0] training complete

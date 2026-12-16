@@ -1,0 +1,78 @@
+[sbatch 12:01:25 job=16 requeue=0] launch 0: nodes=node1 node2 rendezvous=node1:21600 nproc_per_node=2
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 268, in <module>
+[rank0]:     raise SystemExit(main())
+[rank0]:                      ^^^^^^
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 226, in main
+[rank0]:     flat_all_reduce_grads(ctx, params)
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank0]:     ctx.all_reduce_(flat)
+[rank0]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank0]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank0]:     work.wait()
+[rank0]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:544] Connection closed by peer [127.0.0.1]:63639
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 268, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ^^^^^^
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 226, in main
+[rank1]:     flat_all_reduce_grads(ctx, params)
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 118, in flat_all_reduce_grads
+[rank1]:     ctx.all_reduce_(flat)
+[rank1]:   File "/workspace/fault-tolerant-distributed-training/ftdt/train.py", line 87, in all_reduce_
+[rank1]:     dist.all_reduce(t, op=op or dist.ReduceOp.SUM)
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2931, in all_reduce
+[rank1]:     work.wait()
+[rank1]: RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:535] Read error [127.0.0.1]:6830: Connection reset by peer
+[W1216 12:02:26.565991369 TCPStore.cpp:138] [c10d] recvValueWithTimeout failed on SocketImpl(fd=3, addr=[localhost]:38314, remote=[node1]:21600): Connection reset by peer
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:679 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x737420f7eeb0 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x5d694f1 (0x737404ccb4f1 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: <unknown function> + 0x5d6abb3 (0x737404cccbb3 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: <unknown function> + 0x5d6b209 (0x737404ccd209 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::doWait(c10::ArrayRef<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::chrono::duration<long, std::ratio<1l, 1000l> >) + 0x1c6 (0x737404cc8616 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::TCPStore::doGet(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) + 0x33 (0x737404cca003 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #6: c10d::TCPStore::get(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) + 0x114 (0x737404ccb114 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #7: <unknown function> + 0xc1d0b5 (0x7374140370b5 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #8: <unknown function> + 0x3767d2 (0x7374137907d2 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #9: python3() [0x5822af]
+<omitting python frames>
+frame #11: python3() [0x54d077]
+frame #14: python3() [0x5a35c8]
+frame #18: python3() [0x5d330c]
+frame #19: python3() [0x58212d]
+frame #22: python3() [0x6bd3a2]
+frame #25: <unknown function> + 0x2a1ca (0x737421c2f1ca in /lib/x86_64-linux-gnu/libc.so.6)
+frame #26: __libc_start_main + 0x8b (0x737421c2f28b in /lib/x86_64-linux-gnu/libc.so.6)
+
+srun: error: node1: task 0: Killed
+srun: Force Terminated StepId=16.1
+W1216 12:02:26.534000 426084 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 426104 closing signal SIGTERM
+W1216 12:02:26.536000 426084 torch/distributed/elastic/multiprocessing/api.py:900] Sending process 426106 closing signal SIGTERM
+[sbatch 12:02:26 job=16 requeue=0] launch 0: step on node 0 exited rc=137
+[sbatch 12:02:26 job=16 requeue=0] stopping remaining steps
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-16T12:02:26.569] error: *** STEP 16.0 ON node2 CANCELLED AT 2026-12-16T12:02:26 DUE to SIGNAL Killed ***
+srun: error: node2: task 0: Killed
+[sbatch 12:02:26 job=16 requeue=0] launch 1: nodes=node1 node2 rendezvous=node1:21601 nproc_per_node=2
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[sbatch 12:03:05 job=16 requeue=0] training complete

@@ -1,0 +1,15 @@
+{"time": 1797423777.054663366, "event": "job_start", "job": "24", "requeue": 0}
+{"time": 1797423787.8495917, "attempt": "job24.requeue0.launch0.restart0", "event": "start", "world": 4, "resumed_from": null, "rejected_checkpoints": [], "rng_restored": false, "skip_restore": [], "setup_seconds": 3.461469888687134}
+{"time": 1797423794.435524, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 50, "seconds": 0.07270597899332643, "bytes": 5149619}
+{"time": 1797423800.2833486, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 100, "seconds": 0.021423461032100022, "bytes": 5149619}
+{"time": 1797423806.3705344, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 150, "seconds": 0.02127220795955509, "bytes": 5149619}
+{"time": 1797423812.6475298, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 200, "seconds": 0.07006485806778073, "bytes": 5149619}
+{"time": 1797423818.6454191, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 250, "seconds": 0.06696684495545924, "bytes": 5149491}
+{"time": 1797423824.55751, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 300, "seconds": 0.021764473989605904, "bytes": 5149619}
+{"time": 1797423830.429511, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 350, "seconds": 0.06248898699413985, "bytes": 5149555}
+{"time": 1797423836.6288087, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 400, "seconds": 0.06831551704090089, "bytes": 5149491}
+{"time": 1797423843.4434621, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 450, "seconds": 0.06903428805526346, "bytes": 5149427}
+{"time": 1797423849.7610433, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 500, "seconds": 0.02347334590740502, "bytes": 5149619}
+{"time": 1797423855.8389747, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 550, "seconds": 0.0651954310014844, "bytes": 5149491}
+{"time": 1797423862.1423209, "attempt": "job24.requeue0.launch0.restart0", "event": "checkpoint", "step": 600, "seconds": 0.07217232894618064, "bytes": 5149619}
+{"time": 1797423862.1504884, "attempt": "job24.requeue0.launch0.restart0", "event": "done", "step": 600, "loss": 1.9259381294250488, "model_sha256": "b57de4b022035e92a9e923ec56e25f92281eebae88a582744d07f87493d0613e", "optim_sha256": "11ab67807d377aae01793dd0fa756ea9bf27144b1ae48d6060021c9772d06bde"}

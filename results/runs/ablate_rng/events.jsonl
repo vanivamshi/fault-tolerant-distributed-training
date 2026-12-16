@@ -1,0 +1,18 @@
+{"time": 1797423334.051264798, "event": "job_start", "job": "20", "requeue": 0}
+{"time": 1797423344.8437579, "attempt": "job20.requeue0.launch0.restart0", "event": "start", "world": 4, "resumed_from": null, "rejected_checkpoints": [], "rng_restored": false, "skip_restore": ["rng"], "setup_seconds": 3.8040833473205566}
+{"time": 1797423352.5296032, "attempt": "job20.requeue0.launch0.restart0", "event": "checkpoint", "step": 50, "seconds": 0.0687475570011884, "bytes": 5149619}
+{"time": 1797423359.5815208, "attempt": "job20.requeue0.launch0.restart0", "event": "checkpoint", "step": 100, "seconds": 0.02363602793775499, "bytes": 5149619}
+{"time": 1797423366.9800622, "attempt": "job20.requeue0.launch0.restart0", "event": "checkpoint", "step": 150, "seconds": 0.020870123989880085, "bytes": 5149619}
+{"time": 1797423374.0719287, "attempt": "job20.requeue0.launch0.restart0", "event": "checkpoint", "step": 200, "seconds": 0.02448278304655105, "bytes": 5149619}
+{"time": 1797423378.5539744, "attempt": "job20.requeue0.launch0.restart0", "event": "fault", "kind": "kill_rank", "step": 230, "target": 3, "rank": 3}
+{"time": 1797423380.438043487, "event": "relaunch", "launch": 1}
+{"time": 1797423391.277877, "attempt": "job20.requeue0.launch1.restart0", "event": "start", "world": 4, "resumed_from": 200, "rejected_checkpoints": [], "rng_restored": false, "skip_restore": ["rng"], "setup_seconds": 3.608708620071411}
+{"time": 1797423398.7832637, "attempt": "job20.requeue0.launch1.restart0", "event": "checkpoint", "step": 250, "seconds": 0.02375374804250896, "bytes": 5149747}
+{"time": 1797423406.073835, "attempt": "job20.requeue0.launch1.restart0", "event": "checkpoint", "step": 300, "seconds": 0.026815111050382257, "bytes": 5149747}
+{"time": 1797423413.4498072, "attempt": "job20.requeue0.launch1.restart0", "event": "checkpoint", "step": 350, "seconds": 0.07094175601378083, "bytes": 5149747}
+{"time": 1797423420.5530393, "attempt": "job20.requeue0.launch1.restart0", "event": "checkpoint", "step": 400, "seconds": 0.07297591504175216, "bytes": 5149747}
+{"time": 1797423427.448137, "attempt": "job20.requeue0.launch1.restart0", "event": "checkpoint", "step": 450, "seconds": 0.0675154710188508, "bytes": 5149619}
+{"time": 1797423434.1607068, "attempt": "job20.requeue0.launch1.restart0", "event": "checkpoint", "step": 500, "seconds": 0.025129381101578474, "bytes": 5149747}
+{"time": 1797423440.7414002, "attempt": "job20.requeue0.launch1.restart0", "event": "checkpoint", "step": 550, "seconds": 0.06393831910099834, "bytes": 5149683}
+{"time": 1797423447.335205, "attempt": "job20.requeue0.launch1.restart0", "event": "checkpoint", "step": 600, "seconds": 0.06509156699758023, "bytes": 5149619}
+{"time": 1797423447.3454704, "attempt": "job20.requeue0.launch1.restart0", "event": "done", "step": 600, "loss": 1.977651834487915, "model_sha256": "4dde40821752f7c1e36bf58de5ab5b0c847ef656dd30deaa02e2b0b07b39608c", "optim_sha256": "99d94833e18b24c673c134ca572c8d056053df5bdf14ad5f790f886f024f5454"}
